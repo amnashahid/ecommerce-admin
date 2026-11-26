@@ -1,6 +1,4 @@
-@import "tailwindcss/theme.css" layer(theme);
-/* Unlayered so utilities beat the unlayered global h1/h2/p rules in index.css */
-@import "tailwindcss/utilities.css";
+/* Tailwind utilities are not available in this project */
 
 .goat-page,
 .goat-page *,
