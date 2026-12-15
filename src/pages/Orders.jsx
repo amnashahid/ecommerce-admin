@@ -2557,7 +2557,7 @@ export default function Orders() {
                                                   printWindow.focus();
                                                   printWindow.print();
                                               };
-                                          };}
+                                          }}
                                           title="Print Order"
                                       >
                                           🖨 Print
