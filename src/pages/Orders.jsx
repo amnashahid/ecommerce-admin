@@ -2533,7 +2533,35 @@ export default function Orders() {
                               >
                                 View
                               </button>
+                                      <button
+                                          className="action-button"
+                                          onClick={ (order, customers) => {
+                                              const printWindow = window.open(
+                                                  "",
+                                                  "_blank",
+                                                  "width=950,height=750"
+                                              );
 
+                                              if (!printWindow) {
+                                                  alert("Please allow popups to print the order.");
+                                                  return;
+                                              }
+
+                                              printWindow.document.open();
+                                              printWindow.document.write(
+                                                  getPrintableOrderHtml(order, customers)
+                                              );
+                                              printWindow.document.close();
+
+                                              printWindow.onload = () => {
+                                                  printWindow.focus();
+                                                  printWindow.print();
+                                              };
+                                          };}
+                                          title="Print Order"
+                                      >
+                                          🖨 Print
+                                      </button>
                               <button
                                 className="action-button timeline"
                                 onClick={() =>
